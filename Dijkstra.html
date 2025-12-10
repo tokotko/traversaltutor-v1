@@ -5,17 +5,18 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 		<title>
-			Prim's MST
+			Dijkstra's Shortest Path
 		</title>
 		
 		<!-- css sheet for how the page is laid out -->
 		
 		<link rel="stylesheet" href="visualizationPageStyle.css">
+		<script src="mobile-ui.js"></script>
 			
 			
 		<!-- jqueury stuff.  Only used for the animation speed slider. -->
-		<link rel="stylesheet" href="ThirdParty/jquery-ui-1.8.11.custom.css">				
-		
+		<link rel="stylesheet" href="ThirdParty/jquery-ui-1.8.11.custom.css">
+				
 		<script src="ThirdParty/jquery-1.5.2.min.js"></script>
 		<script src="ThirdParty/jquery-ui-1.8.11.custom.min.js"></script>
 				
@@ -37,13 +38,13 @@
 				
 			
 	 </head> 
-	
-	<body onload="init(false);" class="VisualizationMainPage">
+
+	<body onload="init(true);" class="VisualizationMainPage">
 		
 		<div id = "container">
 			
 			<div id="header">  
-				<h1>Prim's Minimum Spanning Tree</h1>
+				<h1>Dijkstra's Shortest Path</h1>
 			</div>
 			
 			<div = id = "mainContent"> 
@@ -56,7 +57,7 @@
 				
 					<!-- Drawing canvas where all animation is done.  Note:  can be resized in code -->
 									
-				<canvas id="canvas" width="1000" height="500"></canvas>
+				<canvas id="canvas" width="1200" height="1200"></canvas>
 				
 				<div id = "generalAnimationControlSection">
 					<!-- Table for buttons to control general animation (play/pause/undo/etc) ->
@@ -68,23 +69,25 @@
 				<!-- Pseudocode Section -->
 				<div id="pseudocodeSection">
 					<h3>PSEUDOCODE</h3>
-					<pre>Prim(graph):
-  MST = []
-  key = {all nodes: infinity}
-  parent = {}
-  key[start] = 0
+					<pre>Dijkstra(graph, start):
+  dist = {all nodes: infinity}
+  dist[start] = 0
+  pq = priority queue([start, 0])
+  visited = set()
   
-  for each vertex:
-    u = vertex with min key not in MST
-    add u to MST
+  while pq is not empty:
+    current = extract_min(pq)
+    if current in visited: continue
+    visited.add(current)
     
-    for neighbor of u not in MST:
-      if weight(u, neighbor) < key[neighbor]:
-        key[neighbor] = weight(u, neighbor)
-        parent[neighbor] = u</pre>
+    for neighbor, weight in graph[current]:
+      new_dist = dist[current] + weight
+      if new_dist < dist[neighbor]:
+        dist[neighbor] = new_dist
+        pq.push([neighbor, new_dist])</pre>
 					<div class="algorithm-explanation">
 						<h4>ALGORITHM EXPLANATION</h4>
-						Prim's algorithm finds the minimum spanning tree of a connected, weighted graph. It grows the MST by always adding the cheapest edge that connects a tree vertex to a non-tree vertex, similar to Dijkstra but for spanning trees.
+						Dijkstra's algorithm finds the shortest path from a source node to all other nodes in a weighted graph. It uses a priority queue to greedily select the closest unvisited node, guaranteeing the shortest path once a node is processed.
 					</div>
 				</div>
 				

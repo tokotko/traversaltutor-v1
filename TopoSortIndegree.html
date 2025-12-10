@@ -3,14 +3,15 @@
 	<head>
 		
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+		
 		<title>
-			Depth-First Search 
+			Topological Sort (Indegree)
 		</title>
 		
 		<!-- css sheet for how the page is laid out -->
 		
 		<link rel="stylesheet" href="visualizationPageStyle.css">
+		<script src="mobile-ui.js"></script>
 			
 			
 		<!-- jqueury stuff.  Only used for the animation speed slider. -->
@@ -33,17 +34,17 @@
 		<script type = "text/javascript" src = "AnimationLibrary/AnimationMain.js"> </script>
 		<script type = "text/javascript" src = "AlgorithmLibrary/Algorithm.js"> </script>
 		<script type = "text/javascript" src = "AlgorithmLibrary/Graph.js"> </script>
-		<script type = "text/javascript" src = "AlgorithmLibrary/DFS.js"> </script> 
+		<script type = "text/javascript" src = "AlgorithmLibrary/TopoSortIndegree.js"> </script>
 				
 			
 	 </head> 
-
+	
 	<body onload="init();" class="VisualizationMainPage">
 		
 		<div id = "container">
 			
 			<div id="header">  
-				<h1>Depth-First Search</h1>
+				<h1>Topological Sort (Indegree)</h1>
 			</div>
 			
 			<div = id = "mainContent"> 
@@ -56,7 +57,7 @@
 				
 					<!-- Drawing canvas where all animation is done.  Note:  can be resized in code -->
 									
-				<canvas id="canvas" width="1000" height="500"></canvas>
+				<canvas id="canvas" width="1200" height="1200"></canvas>
 				
 				<div id = "generalAnimationControlSection">
 					<!-- Table for buttons to control general animation (play/pause/undo/etc) ->
@@ -68,16 +69,24 @@
 				<!-- Pseudocode Section -->
 				<div id="pseudocodeSection">
 					<h3>PSEUDOCODE</h3>
-					<pre>DFS(graph, start):
-DFS(graph, vertex, visited):
-  visited.add(vertex)
+					<pre>TopologicalSortIndegree(graph):
+  indegree = calculate_indegree(graph)
+  queue = vertices with indegree 0
+  result = []
   
-  for neighbor in graph[vertex]:
-    if neighbor not in visited:
-      DFS(graph, neighbor, visited)</pre>
+  while queue is not empty:
+    current = queue.dequeue()
+    result.append(current)
+    
+    for neighbor in graph[current]:
+      indegree[neighbor] -= 1
+      if indegree[neighbor] == 0:
+        queue.enqueue(neighbor)
+  
+  return result</pre>
 					<div class="algorithm-explanation">
 						<h4>ALGORITHM EXPLANATION</h4>
-						DFS explores a graph as far as possible along each branch before backtracking. It uses a stack to explore deeper nodes first. Ideal for pathfinding, topological sorting, and detecting cycles.
+						Uses Kahn's algorithm with an indegree-based approach. Starts with vertices having no incoming edges and removes them, repeating until all vertices are processed. Efficient BFS-based topological sorting.
 					</div>
 				</div>
 				

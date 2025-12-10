@@ -499,16 +499,18 @@ EM {text-decoration: bold;}
         max-width: none !important;
     }
 
-    /* 3. Reorder the Elements */
-    .VisualizationMainPage #algoControlSection { order: 1; }
-    .VisualizationMainPage canvas { order: 2; }
+    /* 3. Reorder the Elements - Canvas on top for better mobile visibility */
+    .VisualizationMainPage canvas { order: 1; }
+    .VisualizationMainPage #algoControlSection { order: 2; }
     .VisualizationMainPage #generalAnimationControlSection { order: 3; }
     .VisualizationMainPage #pseudocodeSection { order: 4; }
 
-    /* 4. Canvas Sizing */
+    /* 4. Canvas Sizing - Increased for better mobile visibility */
     .VisualizationMainPage canvas {
         width: 100% !important; 
         height: auto !important; 
+        max-height: 90vh !important; /* Increased for better visibility */
+        min-height: 600px !important; /* Increased minimum height */
         box-sizing: border-box; 
     }
 
@@ -583,20 +585,20 @@ EM {text-decoration: bold;}
         margin: 0;
     }
 
-    /* 3. ORDERING */
-    .VisualizationMainPage #algoControlSection { order: 1; }
-    .VisualizationMainPage canvas { order: 2; }
+    /* 3. ORDERING - Canvas on top, controls and text below */
+    .VisualizationMainPage canvas { order: 1; }
+    .VisualizationMainPage #algoControlSection { order: 2; }
     .VisualizationMainPage #generalAnimationControlSection { order: 3; }
     .VisualizationMainPage #pseudocodeSection { order: 4; }
 
-    /* 4. DYNAMIC CANVAS SIZE (The Fix for iPad/Pro Phones) */
+    /* 4. DYNAMIC CANVAS SIZE (The Fix for iPad/Pro Phones) - Increased for better visibility */
     .VisualizationMainPage canvas {
-        width: 99% !important; /* Almost full width */
+        width: 100% !important; /* Full width for maximum visibility */
         margin: 0 auto !important;
         height: auto !important;
-        /* On Tablets, let it grow to 50% of screen height */
-        max-height: 50vh; 
-        min-height: 300px; /* Never let it get too small */
+        /* On Mobile, let it grow to 90% of screen height for much better visibility */
+        max-height: 90vh !important; 
+        min-height: 600px !important; /* Significantly increased from 450px */
         object-fit: contain;
     }
 
@@ -663,9 +665,10 @@ EM {text-decoration: bold;}
    ========================================= */
 
 @media screen and (min-width: 600px) and (max-width: 1100px) {
-    /* Give tablets a much bigger canvas */
+    /* Give tablets a much bigger canvas - Increased for better visibility */
     .VisualizationMainPage canvas {
-        max-height: 60vh !important; /* Uses 60% of the screen height */
+        max-height: 90vh !important; /* Increased to 90% of screen height for maximum visibility */
+        min-height: 700px !important; /* Increased minimum height for tablets */
     }
     
     /* Make controls larger for tablet fingers */
@@ -753,4 +756,71 @@ EM {text-decoration: bold;}
         margin-top: 8px;
         text-align: center; /* Center them on mobile for symmetry */
     }
+}
+
+/* =========================================
+   MOBILE-ONLY LAYOUT (Dedicated UI)
+   ========================================= */
+.mobile-mode #container {
+    padding: 8px;
+}
+
+.mobile-mode #mainContent {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-mode canvas {
+    width: 100% !important;
+    height: 65vh !important;
+    min-height: 360px;
+    max-height: none;
+    margin: 0 auto;
+}
+
+.mobile-accordion {
+    background: #0f1610;
+    border: 2px solid #1a3a1a;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+}
+
+.mobile-accordion__item {
+    border: 1px solid #1a3a1a;
+    border-radius: 8px;
+    margin: 6px 0;
+    overflow: hidden;
+}
+
+.mobile-accordion__title {
+    list-style: none;
+    background: rgba(0, 255, 136, 0.08);
+    color: #00ff88;
+    padding: 10px 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.mobile-accordion__title::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-accordion__panel {
+    padding: 10px;
+    border-top: 1px solid #1a3a1a;
+}
+
+.mobile-mode #algoControlSection,
+.mobile-mode #generalAnimationControlSection,
+.mobile-mode #pseudocodeSection {
+    width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+.mobile-mode #pseudocodeSection {
+    max-height: none !important;
 }

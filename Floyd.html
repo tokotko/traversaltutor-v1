@@ -5,17 +5,18 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 		<title>
-			Kruskal MST
+			Floyd-Warshall All-Pairs Shortest Path
 		</title>
 		
 		<!-- css sheet for how the page is laid out -->
 		
 		<link rel="stylesheet" href="visualizationPageStyle.css">
+		<script src="mobile-ui.js"></script>
 			
 			
 		<!-- jqueury stuff.  Only used for the animation speed slider. -->
-		<link rel="stylesheet" href="ThirdParty/jquery-ui-1.8.11.custom.css">				
-		
+		<link rel="stylesheet" href="ThirdParty/jquery-ui-1.8.11.custom.css">
+				
 		<script src="ThirdParty/jquery-1.5.2.min.js"></script>
 		<script src="ThirdParty/jquery-ui-1.8.11.custom.min.js"></script>
 				
@@ -33,20 +34,20 @@
 		<script type = "text/javascript" src = "AnimationLibrary/AnimationMain.js"> </script>
 		<script type = "text/javascript" src = "AlgorithmLibrary/Algorithm.js"> </script>
 		<script type = "text/javascript" src = "AlgorithmLibrary/Graph.js"> </script>
-		<script type = "text/javascript" src = "AlgorithmLibrary/Kruskal.js"> </script>
+		<script type = "text/javascript" src = "AlgorithmLibrary/Floyd.js"> </script> 
 				
 			
 	 </head> 
-	
-	<body onload="init(false);" class="VisualizationMainPage">
+
+	<body onload="init();" class="VisualizationMainPage">
 		
 		<div id = "container">
 			
 			<div id="header">  
-				<h1>Kruskal Minimum Spanning Tree</h1>
+				<h1>Floyd-Warshall All-Pairs Shortest Path</h1>
 			</div>
 			
-			<div = id = "mainContent"> 
+			<div  id = "mainContent"> 
 				
 				<div id = "algoControlSection">
 					<!-- Table for buttons to control specific animation (insert/find/etc) -->
@@ -56,7 +57,7 @@
 				
 					<!-- Drawing canvas where all animation is done.  Note:  can be resized in code -->
 									
-				<canvas id="canvas" width="1000" height="500"></canvas>
+				<canvas id="canvas" width="1200" height="1200"></canvas>
 				
 				<div id = "generalAnimationControlSection">
 					<!-- Table for buttons to control general animation (play/pause/undo/etc) ->
@@ -68,20 +69,19 @@
 				<!-- Pseudocode Section -->
 				<div id="pseudocodeSection">
 					<h3>PSEUDOCODE</h3>
-					<pre>Kruskal(graph):
-  sort all edges by weight
-  MST = []
-  disjoint_set = UnionFind(all nodes)
-  
-  for edge in sorted edges:
-    if find(u) != find(v):
-      add edge to MST
-      union(u, v)
-  
-  return MST</pre>
+					<pre>FloydWarshall(graph):
+  dist = graph adjacency matrix
+  for k in range(V):
+    for i in range(V):
+      for j in range(V):
+        dist[i][j] = min(
+          dist[i][j],
+          dist[i][k] + dist[k][j]
+        )
+  return dist</pre>
 					<div class="algorithm-explanation">
 						<h4>ALGORITHM EXPLANATION</h4>
-						Kruskal's algorithm finds the minimum spanning tree by sorting all edges and adding them greedily, skipping edges that would create cycles. It uses Union-Find to efficiently detect cycles. Very effective for sparse graphs.
+						Finds shortest paths between all pairs of vertices in a weighted graph. Works with negative edges (but not negative cycles). Uses dynamic programming with O(V³) time complexity.
 					</div>
 				</div>
 				

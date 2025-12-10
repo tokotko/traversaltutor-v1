@@ -5,12 +5,13 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 		<title>
-			Dijkstra's Shortest Path
+			Topological Sort (DFS)
 		</title>
 		
 		<!-- css sheet for how the page is laid out -->
 		
 		<link rel="stylesheet" href="visualizationPageStyle.css">
+		<script src="mobile-ui.js"></script>
 			
 			
 		<!-- jqueury stuff.  Only used for the animation speed slider. -->
@@ -33,17 +34,17 @@
 		<script type = "text/javascript" src = "AnimationLibrary/AnimationMain.js"> </script>
 		<script type = "text/javascript" src = "AlgorithmLibrary/Algorithm.js"> </script>
 		<script type = "text/javascript" src = "AlgorithmLibrary/Graph.js"> </script>
-		<script type = "text/javascript" src = "AlgorithmLibrary/DijkstraPrim.js"> </script>
+		<script type = "text/javascript" src = "AlgorithmLibrary/TopoSortDFS.js"> </script>
 				
 			
 	 </head> 
-
-	<body onload="init(true);" class="VisualizationMainPage">
+	
+	<body onload="init();" class="VisualizationMainPage">
 		
 		<div id = "container">
 			
 			<div id="header">  
-				<h1>Dijkstra's Shortest Path</h1>
+				<h1>Topological Sort (DFS)</h1>
 			</div>
 			
 			<div = id = "mainContent"> 
@@ -56,7 +57,7 @@
 				
 					<!-- Drawing canvas where all animation is done.  Note:  can be resized in code -->
 									
-				<canvas id="canvas" width="1000" height="500"></canvas>
+				<canvas id="canvas" width="1200" height="1200"></canvas>
 				
 				<div id = "generalAnimationControlSection">
 					<!-- Table for buttons to control general animation (play/pause/undo/etc) ->
@@ -68,25 +69,27 @@
 				<!-- Pseudocode Section -->
 				<div id="pseudocodeSection">
 					<h3>PSEUDOCODE</h3>
-					<pre>Dijkstra(graph, start):
-  dist = {all nodes: infinity}
-  dist[start] = 0
-  pq = priority queue([start, 0])
+					<pre>TopologicalSortDFS(graph):
   visited = set()
+  result = []
   
-  while pq is not empty:
-    current = extract_min(pq)
-    if current in visited: continue
-    visited.add(current)
-    
-    for neighbor, weight in graph[current]:
-      new_dist = dist[current] + weight
-      if new_dist < dist[neighbor]:
-        dist[neighbor] = new_dist
-        pq.push([neighbor, new_dist])</pre>
+  for each vertex in graph:
+    if vertex not in visited:
+      DFS(vertex, visited, result)
+  
+  return reverse(result)
+
+DFS(node, visited, result):
+  visited.add(node)
+  
+  for neighbor in graph[node]:
+    if neighbor not in visited:
+      DFS(neighbor, visited, result)
+  
+  result.append(node)</pre>
 					<div class="algorithm-explanation">
 						<h4>ALGORITHM EXPLANATION</h4>
-						Dijkstra's algorithm finds the shortest path from a source node to all other nodes in a weighted graph. It uses a priority queue to greedily select the closest unvisited node, guaranteeing the shortest path once a node is processed.
+						Sorts vertices of a directed acyclic graph such that for every edge (u,v), u comes before v in the ordering. Uses DFS to visit nodes and adds them to result after visiting all descendants.
 					</div>
 				</div>
 				
